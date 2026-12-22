@@ -33,6 +33,9 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
       - name: Run shared unit tests
         run: ./gradlew :shared:test --no-daemon
 
