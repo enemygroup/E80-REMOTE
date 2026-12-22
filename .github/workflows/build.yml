@@ -23,6 +23,14 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+          packages: platform-tools
+
+      - name: Ensure Android SDK licenses are accepted
+        shell: bash
+        run: yes | sdkmanager --licenses
 
       - name: Configure Gradle
         uses: gradle/actions/setup-gradle@v4
