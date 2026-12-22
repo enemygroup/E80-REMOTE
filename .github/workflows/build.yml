@@ -1,0 +1,70 @@
+name: E80 Build and Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Configure Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Run shared unit tests
+        run: ./gradlew :shared:test --no-daemon
+
+      - name: Build E80 REMOTE
+        run: ./gradlew :E80-REMOTE:assembleDebug --no-daemon
+
+      - name: Build E80 RECEIVER
+        run: ./gradlew :E80-RECEIVER:assembleDebug --no-daemon
+
+      - name: Prepare APK artifacts
+        if: success()
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          cp E80-REMOTE/build/outputs/apk/debug/*.apk artifacts/E80-REMOTE.apk
+          cp E80-RECEIVER/build/outputs/apk/debug/*.apk artifacts/E80-RECEIVER.apk
+
+      - name: Upload both APKs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: E80-debug-apks
+          path: artifacts/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload test and build reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: E80-build-reports
+          path: |
+            shared/build/reports/tests/
+            shared/build/test-results/
+            E80-REMOTE/build/reports/
+            E80-REMOTE/build/outputs/logs/
+            E80-RECEIVER/build/reports/
+            E80-RECEIVER/build/outputs/logs/
+          if-no-files-found: ignore

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">E80 RECEIVER</string>
+    <string name="a11y_description">Lets E80 REMOTE send Back and Home presses to this TV. Only active when you turn it on. It does not read screen content.</string>
+</resources>
