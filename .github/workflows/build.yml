@@ -28,10 +28,6 @@ jobs:
           log-accepted-android-sdk-licenses: false
           packages: platform-tools
 
-      - name: Ensure Android SDK licenses are accepted
-        shell: bash
-        run: yes | sdkmanager --licenses
-
       - name: Configure Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
