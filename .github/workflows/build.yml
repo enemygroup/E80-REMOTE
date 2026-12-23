@@ -40,7 +40,16 @@ jobs:
         run: ./gradlew :shared:test --no-daemon
 
       - name: Build E80 REMOTE
-        run: ./gradlew :E80-REMOTE:assembleDebug --no-daemon
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if ./gradlew :E80-REMOTE:assembleDebug --no-daemon; then
+              exit 0
+            fi
+            echo "Attempt $attempt failed, waiting before retry..."
+            sleep $((attempt * 60))
+          done
+          exit 1
 
       - name: Build E80 RECEIVER
         run: ./gradlew :E80-RECEIVER:assembleDebug --no-daemon
