@@ -45,14 +45,14 @@ import androidx.compose.ui.unit.dp
 
 /** Dark neumorphic palette shared by the phone and TV apps. */
 object NeuPalette {
-    val Base = Color(0xFF1E2430)
-    val LightShadow = Color(0x553A4560)
-    val DarkShadow = Color(0xCC090B11)
-    val Accent = Color(0xFF00E5FF)
-    val AccentBlue = Color(0xFF2979FF)
+    val Base = Color(0xFF000000)
+    val LightShadow = Color(0x33FFFFFF)
+    val DarkShadow = Color(0xCC000000)
+    val Accent = Color(0xFFF2F2F2)
+    val AccentBlue = Color(0xFFBDBDBD)
     val Error = Color(0xFFFF5370)
-    val TextPrimary = Color(0xFFE8F4FF)
-    val TextDim = Color(0xFF8A96AD)
+    val TextPrimary = Color(0xFFFFFFFF)
+    val TextDim = Color(0xFF8C8C8C)
 }
 
 @Composable

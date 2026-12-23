@@ -319,9 +319,20 @@ class RemoteViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- commands ----------
 
+    // ---------- history (this app session only) ----------
+
+    private val _history = MutableStateFlow<List<HistoryEntry>>(emptyList())
+    val history: StateFlow<List<HistoryEntry>> = _history.asStateFlow()
+
+    fun clearHistory() {
+        _history.value = emptyList()
+    }
+
     fun sendAction(action: Action, text: String? = null) {
         viewModelScope.launch {
             val ack = sendCommand(action, text)
+            val label = action.name.lowercase().replace('_', ' ')
+            _history.update { (listOf(HistoryEntry(label, ack.ok, System.currentTimeMillis())) + it).take(100) }
             _state.update { it.copy(commandError = if (ack.ok) null else (ack.error ?: "command failed")) }
         }
     }

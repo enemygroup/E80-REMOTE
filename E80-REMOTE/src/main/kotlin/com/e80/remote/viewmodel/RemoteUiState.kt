@@ -17,3 +17,5 @@ data class RemoteUiState(
     val error: String? = null,
     val commandError: String? = null
 )
+
+data class HistoryEntry(val label: String, val ok: Boolean, val time: Long)
